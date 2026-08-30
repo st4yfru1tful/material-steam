@@ -1,11 +1,9 @@
-using System.Runtime.CompilerServices;
-
 namespace MaterialSteam.Tests.Steam;
 
 internal static class TestFixture
 {
-    public static string Read(string name, [CallerFilePath] string callerFile = "") =>
-        File.ReadAllText(Path.Combine(Path.GetDirectoryName(callerFile)!, "Fixtures", name));
+    public static string Read(string name) =>
+        File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name));
 
     public static string EscapePath(string path) => path.Replace("\\", "\\\\", StringComparison.Ordinal);
 }

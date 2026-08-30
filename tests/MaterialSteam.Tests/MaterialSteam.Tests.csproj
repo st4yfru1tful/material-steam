@@ -19,6 +19,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Steam\Fixtures\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>Fixtures\%(Filename)%(Extension)</TargetPath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\MaterialSteam.Core\MaterialSteam.Core.csproj" />
     <ProjectReference Include="..\..\src\MaterialSteam.Models\MaterialSteam.Models.csproj" />
     <ProjectReference Include="..\..\src\MaterialSteam.Services\MaterialSteam.Services.csproj" />

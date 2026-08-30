@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\MaterialSteam.ico</ApplicationIcon>
+    <AssemblyName>MaterialSteam</AssemblyName>
+    <RootNamespace>MaterialSteam.App</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Material Steam Contributors</Authors>
+    <Product>Material Steam</Product>
+    <Description>A modern Material You interface for a local Steam library.</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.19" />
+  </ItemGroup>
+
+  <!-- The installed 9.0.3xx SDK only knows an older runtime-patch baseline. Keep the
+       compile-time targeting packs supplied by the SDK, but make self-contained
+       publishes resolve the patched .NET and Windows Desktop runtime packs. -->
+  <ItemGroup>
+    <KnownFrameworkReference Update="Microsoft.NETCore.App"
+                             LatestRuntimeFrameworkVersion="9.0.19" />
+    <KnownFrameworkReference Update="Microsoft.WindowsDesktop.App"
+                             LatestRuntimeFrameworkVersion="9.0.19" />
+    <KnownFrameworkReference Update="Microsoft.WindowsDesktop.App.WPF"
+                             LatestRuntimeFrameworkVersion="9.0.19" />
+    <KnownFrameworkReference Update="Microsoft.WindowsDesktop.App.WindowsForms"
+                             LatestRuntimeFrameworkVersion="9.0.19" />
+    <KnownAppHostPack Update="Microsoft.NETCore.App"
+                      AppHostPackVersion="9.0.19" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MaterialSteam.Models\MaterialSteam.Models.csproj" />
+    <ProjectReference Include="..\MaterialSteam.Core\MaterialSteam.Core.csproj" />
+    <ProjectReference Include="..\MaterialSteam.Steam\MaterialSteam.Steam.csproj" />
+    <ProjectReference Include="..\MaterialSteam.Services\MaterialSteam.Services.csproj" />
+  </ItemGroup>
+
+</Project>

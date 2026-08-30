@@ -1,0 +1,84 @@
+<UserControl x:Class="MaterialSteam.App.Controls.GameCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:automation="clr-namespace:System.Windows.Automation;assembly=PresentationCore"
+             x:Name="Root" Width="190" Height="318" Margin="0,0,16,20"
+             Focusable="False">
+    <Border x:Name="Card" CornerRadius="24" Background="{DynamicResource SurfaceContainerLowBrush}" Tag="{Binding Shell, ElementName=Root}"
+            RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+        <Border.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1" /></Border.RenderTransform>
+        <Border.Effect><DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.12" /></Border.Effect>
+        <Border.ContextMenu>
+            <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                <MenuItem Header="Play" Command="{Binding PlacementTarget.Tag.PlayGameCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                          CommandParameter="{Binding}" />
+                <MenuItem Header="Game details" Command="{Binding PlacementTarget.Tag.OpenGameCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                          CommandParameter="{Binding}" />
+                <Separator />
+                <MenuItem Header="Favorite" Command="{Binding PlacementTarget.Tag.ToggleFavoriteCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                          CommandParameter="{Binding}" />
+                <MenuItem Header="Browse local files" Command="{Binding PlacementTarget.Tag.BrowseFilesCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                          CommandParameter="{Binding}" />
+                <Separator />
+                <MenuItem Header="Open in Steam Store" Command="{Binding PlacementTarget.Tag.OpenStoreCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                          CommandParameter="{Binding}" />
+            </ContextMenu>
+        </Border.ContextMenu>
+        <Grid>
+            <Button Command="{Binding Shell.OpenGameCommand, ElementName=Root}" CommandParameter="{Binding}"
+                    AutomationProperties.Name="{Binding Name, StringFormat=Open {0}}" Background="Transparent" BorderThickness="0"
+                    FocusVisualStyle="{x:Null}" Cursor="Hand" Padding="0">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent" CornerRadius="24">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="3*" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                                <Border CornerRadius="24,24,16,16" Background="{DynamicResource PrimaryContainerBrush}" ClipToBounds="True">
+                                    <Grid>
+                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource OnPrimaryContainerBrush}" FontSize="18" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" TextAlignment="Center" />
+                                        <Image Source="{Binding CoverPath, Converter={StaticResource ImagePathConverter}, ConverterParameter=440}"
+                                               Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        <Border VerticalAlignment="Bottom" Height="60">
+                                            <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00000000" Offset="0" /><GradientStop Color="#A9000000" Offset="1" /></LinearGradientBrush></Border.Background>
+                                        </Border>
+                                        <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12" CornerRadius="12" Padding="9,5"
+                                                Background="#C9201F24">
+                                            <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="10" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                                <Grid Grid.Row="1" Margin="14,11,14,12">
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource TitleMediumText}" TextWrapping="NoWrap" />
+                                    <TextBlock Grid.Row="1" Text="{Binding SizeText}" Style="{StaticResource BodyMediumText}" Margin="0,3,0,0" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" /><Setter Property="BorderThickness" Value="3" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0" Width="36" Height="36"
+                    Style="{StaticResource IconButton}" Background="#B918171C" Foreground="White" FontSize="15"
+                    Command="{Binding Shell.ToggleFavoriteCommand, ElementName=Root}" CommandParameter="{Binding}"
+                    Content="&#xE734;" AutomationProperties.Name="Toggle favorite" />
+        </Grid>
+    </Border>
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="MouseEnter">
+            <BeginStoryboard><Storyboard>
+                <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.025" Duration="0:0:0.16" />
+                <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.025" Duration="0:0:0.16" />
+            </Storyboard></BeginStoryboard>
+        </EventTrigger>
+        <EventTrigger RoutedEvent="MouseLeave">
+            <BeginStoryboard><Storyboard>
+                <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.18" />
+                <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.18" />
+            </Storyboard></BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+</UserControl>

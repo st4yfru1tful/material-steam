@@ -1,0 +1,155 @@
+<UserControl x:Class="MaterialSteam.App.Views.StorePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:infra="clr-namespace:MaterialSteam.App.Infrastructure"
+             xmlns:vm="clr-namespace:MaterialSteam.App.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:StorePageViewModel, IsDesignTimeCreatable=False}"
+             mc:Ignorable="d"
+             Background="Transparent">
+    <UserControl.Resources>
+        <infra:ImagePathConverter x:Key="ImagePath" />
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  HorizontalContentAlignment="Stretch">
+        <Grid Margin="40,32,40,56" MaxWidth="1440" HorizontalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="24" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="36" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="18" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="STEAM DISCOVERY" Style="{StaticResource LabelText}"
+                               Foreground="{DynamicResource PrimaryBrush}" Margin="2,0,0,8" />
+                    <TextBlock Text="Store" Style="{StaticResource DisplayLargeText}" />
+                    <TextBlock Text="Explore safely in the official Steam Store, with your local library close at hand."
+                               Style="{StaticResource BodyLargeText}" Foreground="{DynamicResource OnSurfaceVariantBrush}"
+                               Margin="2,8,0,0" MaxWidth="680" />
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource PrimaryButton}"
+                        Command="{Binding Shell.OpenOfficialFeatureCommand}" CommandParameter="Store"
+                        VerticalAlignment="Bottom" Margin="24,0,0,2" ToolTip="Open the official Steam Store">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE774;" FontFamily="Segoe Fluent Icons" FontSize="16" Margin="0,0,9,0" />
+                        <TextBlock Text="Open Steam Store" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <Border Grid.Row="2" CornerRadius="32" Padding="32" Background="{DynamicResource PrimaryContainerBrush}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="220" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" MaxWidth="720" HorizontalAlignment="Left">
+                        <Border Width="48" Height="48" CornerRadius="24" Background="{DynamicResource PrimaryBrush}"
+                                HorizontalAlignment="Left" Margin="0,0,0,20">
+                            <TextBlock Text="&#xE719;" FontFamily="Segoe Fluent Icons" FontSize="21"
+                                       Foreground="{DynamicResource OnPrimaryBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="Discovery without a second sign-in" Style="{StaticResource HeadlineLargeText}"
+                                   Foreground="{DynamicResource OnPrimaryContainerBrush}" />
+                        <TextBlock Text="Material Steam never asks for your Steam password. Browsing, purchases, age checks, and account security remain in Valve’s official experience."
+                                   Style="{StaticResource BodyLargeText}" Foreground="{DynamicResource OnPrimaryContainerBrush}"
+                                   Opacity="0.84" Margin="0,12,0,0" />
+                    </StackPanel>
+                    <Grid Grid.Column="1" Margin="28,0,0,0">
+                        <Ellipse Width="190" Height="190" Fill="{DynamicResource PrimaryBrush}" Opacity="0.13" />
+                        <Ellipse Width="124" Height="124" Fill="{DynamicResource TertiaryBrush}" Opacity="0.18" />
+                        <TextBlock Text="&#xE7C5;" FontFamily="Segoe Fluent Icons" FontSize="54"
+                                   Foreground="{DynamicResource OnPrimaryContainerBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="4">
+                <Grid Margin="2,0,2,16">
+                    <TextBlock Text="Open from your library" Style="{StaticResource HeadlineMediumText}" />
+                    <TextBlock Text="Each store action hands off to Steam" Style="{StaticResource BodyMediumText}"
+                               HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                </Grid>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding Shell.RecentGames}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="230" Margin="0,0,16,18" Style="{StaticResource ElevatedCard}" Padding="0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="132" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Border Background="{DynamicResource SecondaryContainerBrush}" CornerRadius="24,24,0,0" ClipToBounds="True">
+                                            <Grid>
+                                                <TextBlock Text="&#xE7C5;" FontFamily="Segoe Fluent Icons" FontSize="36" Opacity="0.32"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                <Image Source="{Binding HeroPath, Converter={StaticResource ImagePath}, ConverterParameter=460}"
+                                                       Stretch="UniformToFill" />
+                                                <Border VerticalAlignment="Bottom" Height="56">
+                                                    <Border.Background>
+                                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                            <GradientStop Color="#00000000" Offset="0" />
+                                                            <GradientStop Color="#B8000000" Offset="1" />
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                        <StackPanel Grid.Row="1" Margin="18,16,18,18">
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource TitleMediumText}" MaxHeight="48" />
+                                            <TextBlock Text="{Binding StatusText}" Style="{StaticResource BodyMediumText}" Margin="0,4,0,14" />
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Button Style="{StaticResource TextButton}" Content="Details"
+                                                        Command="{Binding DataContext.Shell.OpenGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" Padding="8,7" HorizontalAlignment="Left" />
+                                                <Button Grid.Column="1" Style="{StaticResource TonalButton}" Content="Store"
+                                                        Command="{Binding DataContext.Shell.OpenStoreCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding}" Padding="14,7" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+
+            <Border Grid.Row="6" Style="{StaticResource SurfaceCard}" Padding="20,16">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE72E;" FontFamily="Segoe Fluent Icons" FontSize="19"
+                               Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center" Margin="2,0,16,0" />
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Official checkout and account protection" Style="{StaticResource TitleMediumText}" />
+                        <TextBlock Text="Material Steam does not process payments, store credentials, or replace Steam Guard."
+                                   Style="{StaticResource BodyMediumText}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{StaticResource TextButton}" Content="Continue in Steam"
+                            Command="{Binding Shell.OpenOfficialFeatureCommand}" CommandParameter="Store" Margin="16,0,0,0" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

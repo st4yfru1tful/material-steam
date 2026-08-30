@@ -1,0 +1,22 @@
+﻿<Application x:Class="MaterialSteam.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MaterialSteam.App"
+             xmlns:infra="clr-namespace:MaterialSteam.App.Infrastructure"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/MaterialTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <infra:BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <infra:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
+            <infra:NullToVisibilityConverter x:Key="NullToVisibility" />
+            <infra:ImagePathConverter x:Key="ImagePathConverter" />
+            <infra:RatioToPercentConverter x:Key="RatioToPercentConverter" />
+            <infra:StringEmptyToVisibilityConverter x:Key="StringEmptyToVisibility" />
+            <infra:StringEqualsConverter x:Key="StringEquals" />
+            <infra:IntEqualsToVisibilityConverter x:Key="IntEqualsToVisibility" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

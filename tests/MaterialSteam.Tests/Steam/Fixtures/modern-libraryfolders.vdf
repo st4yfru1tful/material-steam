@@ -1,0 +1,27 @@
+// Current nested library format. IDs intentionally exceed JavaScript's safe integer range.
+"libraryfolders"
+{
+    "0"
+    {
+        "path" "__ROOT__"
+        "label" "Primary"
+        "contentid" "5777681047222508961"
+        "totalsize" "0"
+        "apps"
+        {
+            "4000" "7109394728"
+            "1285190" "150201135524"
+        }
+    }
+    "2"
+    {
+        "path" "__SECONDARY__"
+        "label" "External"
+        "contentid" "9223372036854775807"
+        "totalsize" "4000000000000"
+        "apps"
+        {
+            "945360" "245990176"
+        }
+    }
+}

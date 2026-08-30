@@ -1,0 +1,31 @@
+"AppState"
+{
+    "appid" "4000"
+    "Universe" "1"
+    "LauncherPath" "C:\\Program Files (x86)\\Steam\\steam.exe"
+    "name" "Garry's Mod"
+    "StateFlags" "6"
+    "installdir" "GarrysMod"
+    "lastupdated" "1700000000"
+    "LastPlayed" "1700000100"
+    "SizeOnDisk" "7109394728"
+    "StagingSize" "1024"
+    "buildid" "23150004"
+    "BytesToDownload" "1000"
+    "BytesDownloaded" "250"
+    "BytesToStage" "800"
+    "BytesStaged" "200"
+    "TargetBuildID" "23150005"
+    "InstalledDepots"
+    {
+        "4001"
+        {
+            "manifest" "8989514576105529138"
+            "size" "6800537492"
+        }
+    }
+    "UserConfig"
+    {
+        "language" "english"
+    }
+}

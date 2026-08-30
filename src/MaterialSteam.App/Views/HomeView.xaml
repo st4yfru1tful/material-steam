@@ -1,0 +1,86 @@
+<UserControl x:Class="MaterialSteam.App.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:MaterialSteam.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="34,24,34,48" MaxWidth="1480" HorizontalAlignment="Stretch">
+            <StackPanel>
+                <Grid Margin="2,0,2,26">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Shell.GreetingText}" Style="{StaticResource HeadlineLargeText}" />
+                        <TextBlock Text="{Binding Shell.LibrarySummaryText}" Style="{StaticResource BodyLargeText}" Foreground="{DynamicResource OnSurfaceVariantBrush}" Margin="0,5,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Border CornerRadius="16" Background="{DynamicResource SurfaceContainerHighBrush}" Padding="12,8" Margin="0,0,8,0">
+                            <StackPanel Orientation="Horizontal"><Ellipse Width="8" Height="8" Fill="{DynamicResource SuccessBrush}" Margin="0,0,8,0" /><TextBlock Text="{Binding Shell.SteamStatusText}" Style="{StaticResource LabelText}" /></StackPanel>
+                        </Border>
+                        <Border CornerRadius="16" Background="{DynamicResource SurfaceContainerHighBrush}" Padding="12,8">
+                            <TextBlock Text="{Binding Shell.ConnectionStatusText}" Style="{StaticResource LabelText}" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <Border CornerRadius="30" Height="360" Background="{DynamicResource PrimaryContainerBrush}" ClipToBounds="True"
+                        Visibility="{Binding Shell.FeaturedGame, Converter={StaticResource NullToVisibility}}">
+                    <Grid>
+                        <Image Source="{Binding Shell.FeaturedGame.HeroPath, Converter={StaticResource ImagePathConverter}, ConverterParameter=1400}"
+                               Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <Rectangle>
+                            <Rectangle.Fill><LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5"><GradientStop Color="#ED111015" Offset="0" /><GradientStop Color="#BB111015" Offset="0.48" /><GradientStop Color="#17111015" Offset="1" /></LinearGradientBrush></Rectangle.Fill>
+                        </Rectangle>
+                        <Grid Margin="38,34">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="620" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Bottom" MaxWidth="620" HorizontalAlignment="Left">
+                                <Border Background="#B8332A55" CornerRadius="13" Padding="11,6" HorizontalAlignment="Left" Margin="0,0,0,14">
+                                    <TextBlock Text="CONTINUE PLAYING" Foreground="#FFF1EAFE" FontSize="11" FontWeight="Bold" />
+                                </Border>
+                                <TextBlock Text="{Binding Shell.FeaturedGame.Name}" Foreground="White" Style="{StaticResource DisplayLargeText}" FontSize="38" />
+                                <StackPanel Orientation="Horizontal" Margin="0,9,0,22">
+                                    <TextBlock Text="{Binding Shell.FeaturedGame.StatusText}" Foreground="#FFE6E1EA" FontSize="14" />
+                                    <TextBlock Text="  •  " Foreground="#FFBEB7C4" /><TextBlock Text="{Binding Shell.FeaturedGame.SizeText}" Foreground="#FFE6E1EA" FontSize="14" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource PrimaryButton}" Command="{Binding Shell.PlayGameCommand}" CommandParameter="{Binding Shell.FeaturedGame}" Padding="25,13" Margin="0,0,10,0">
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="▶" FontSize="13" Margin="0,0,9,0" /><TextBlock Text="Play" /></StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource TonalButton}" Command="{Binding Shell.OpenGameCommand}" CommandParameter="{Binding Shell.FeaturedGame}" Content="Game details" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource SurfaceCard}" Padding="30" Visibility="{Binding Shell.ErrorMessage, Converter={StaticResource NullToVisibility}}">
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="52" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <Border Width="42" Height="42" CornerRadius="21" Background="{DynamicResource ErrorBrush}"><TextBlock Text="!" Foreground="{DynamicResource OnErrorBrush}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                        <StackPanel Grid.Column="1" Margin="14,0"><TextBlock Text="Steam needs a moment" Style="{StaticResource TitleLargeText}" /><TextBlock Text="{Binding Shell.ErrorMessage}" Style="{StaticResource BodyMediumText}" Margin="0,4,0,0" /></StackPanel>
+                        <Button Grid.Column="2" Style="{StaticResource TonalButton}" Command="{Binding Shell.RefreshCommand}" Content="Rescan" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <Grid Margin="2,30,2,14"><TextBlock Text="Recently active" Style="{StaticResource HeadlineMediumText}" /><Button HorizontalAlignment="Right" Style="{StaticResource TextButton}" Content="See library" Command="{Binding Shell.NavigateCommand}" CommandParameter="Library" /></Grid>
+                <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PanningMode="HorizontalOnly">
+                    <ItemsControl ItemsSource="{Binding Shell.RecentGames}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate><DataTemplate><controls:GameCard Shell="{Binding DataContext.Shell, RelativeSource={RelativeSource AncestorType=UserControl}}" /></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <UniformGrid Columns="4" Margin="0,16,0,8">
+                    <Border Style="{StaticResource SurfaceCard}" Margin="0,0,10,0"><StackPanel><TextBlock Text="LIBRARY" Style="{StaticResource LabelText}" Foreground="{DynamicResource PrimaryBrush}" /><TextBlock Text="{Binding Shell.Games.Count}" Style="{StaticResource HeadlineMediumText}" Margin="0,8,0,1" /><TextBlock Text="installed Steam apps" Style="{StaticResource BodyMediumText}" /></StackPanel></Border>
+                    <Border Style="{StaticResource SurfaceCard}" Margin="4,0,6,0"><StackPanel><TextBlock Text="STORAGE" Style="{StaticResource LabelText}" Foreground="{DynamicResource TertiaryBrush}" /><TextBlock Text="{Binding Shell.TotalLibrarySizeText}" Style="{StaticResource HeadlineMediumText}" Margin="0,8,0,1" /><TextBlock Text="across local libraries" Style="{StaticResource BodyMediumText}" /></StackPanel></Border>
+                    <Border Style="{StaticResource SurfaceCard}" Margin="6,0,4,0"><StackPanel><TextBlock Text="UPDATES" Style="{StaticResource LabelText}" Foreground="{DynamicResource SecondaryBrush}" /><TextBlock Text="{Binding Shell.UpdateCount}" Style="{StaticResource HeadlineMediumText}" Margin="0,8,0,1" /><TextBlock Text="managed safely by Steam" Style="{StaticResource BodyMediumText}" /></StackPanel></Border>
+                    <Border Style="{StaticResource SurfaceCard}" Margin="10,0,0,0"><StackPanel><TextBlock Text="FAVORITES" Style="{StaticResource LabelText}" Foreground="{DynamicResource PrimaryBrush}" /><TextBlock Text="{Binding Shell.FavoriteCount}" Style="{StaticResource HeadlineMediumText}" Margin="0,8,0,1" /><TextBlock Text="saved only in Material Steam" Style="{StaticResource BodyMediumText}" /></StackPanel></Border>
+                </UniformGrid>
+
+                <Grid Margin="2,28,2,14"><TextBlock Text="Your favorites" Style="{StaticResource HeadlineMediumText}" /><TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="Local and private" Style="{StaticResource BodyMediumText}" /></Grid>
+                <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                    <ItemsControl ItemsSource="{Binding Shell.FavoriteGames}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate><DataTemplate><controls:GameCard Shell="{Binding DataContext.Shell, RelativeSource={RelativeSource AncestorType=UserControl}}" /></DataTemplate></ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,134 @@
+<Window x:Class="MaterialSteam.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:vm="clr-namespace:MaterialSteam.App.ViewModels"
+        xmlns:views="clr-namespace:MaterialSteam.App.Views"
+        Title="Material Steam" Width="1320" Height="820" MinWidth="840" MinHeight="620"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Icon="Assets/MaterialSteam.ico" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        KeyDown="Window_KeyDown" SizeChanged="Window_SizeChanged" Closing="Window_Closing"
+        SourceInitialized="Window_SourceInitialized" StateChanged="Window_StateChanged">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="7" CornerRadius="0" GlassFrameThickness="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:HomePageViewModel}"><views:HomeView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LibraryPageViewModel}"><views:LibraryView /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StorePageViewModel}"><views:StorePage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DownloadsPageViewModel}"><views:DownloadsPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:FriendsPageViewModel}"><views:FriendsPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ActivityPageViewModel}"><views:ActivityPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ScreenshotsPageViewModel}"><views:ScreenshotsPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AchievementsPageViewModel}"><views:AchievementsPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProfilePageViewModel}"><views:ProfilePage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsPageViewModel}"><views:SettingsPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GameDetailsPageViewModel}"><views:GameDetailsView /></DataTemplate>
+        <Style x:Key="WindowControlButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
+            <Setter Property="Width" Value="46" /><Setter Property="Height" Value="40" />
+        </Style>
+        <Style x:Key="BottomNavButton" TargetType="RadioButton" BasedOn="{StaticResource NavRailButton}">
+            <Setter Property="Width" Value="88" /><Setter Property="Height" Value="60" /><Setter Property="Margin" Value="10,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Background="{DynamicResource SurfaceBrush}">
+        <Grid.RowDefinitions><RowDefinition Height="48" /><RowDefinition Height="*" /><RowDefinition x:Name="BottomNavRow" Height="0" /></Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="{DynamicResource SurfaceContainerLowestBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="96" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center"><Image Source="Assets/MaterialSteam.ico" Width="26" Height="26" /></StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Style="{StaticResource IconButton}" Content="&#xE72B;" Command="{Binding BackCommand}" ToolTip="Back (Alt+Left)" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE72A;" Command="{Binding ForwardCommand}" ToolTip="Forward (Alt+Right)" />
+            </StackPanel>
+            <Button x:Name="TitleSearchButton" Grid.Column="2" Width="390" MaxWidth="390" HorizontalAlignment="Center" Height="36" Margin="20,0" Style="{StaticResource MaterialButton}"
+                    Background="{DynamicResource SurfaceContainerHighBrush}" Padding="14,0" Command="{Binding OpenCommandPaletteCommand}" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Grid Width="350"><TextBlock Text="&#xE721;" FontFamily="Segoe Fluent Icons" VerticalAlignment="Center" /><TextBlock Text="Search games and commands" Margin="25,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource OnSurfaceVariantBrush}" /><Border HorizontalAlignment="Right" CornerRadius="7" BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1" Padding="7,3"><TextBlock Text="Ctrl K" FontSize="10" /></Border></Grid>
+            </Button>
+            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Border CornerRadius="14" Background="{DynamicResource SurfaceContainerHighBrush}" Padding="10,6" Margin="0,0,8,0"><StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="{DynamicResource SuccessBrush}" Margin="0,0,7,0" /><TextBlock Text="{Binding SteamStatusText}" FontSize="11" FontWeight="SemiBold" /></StackPanel></Border>
+                <Button Style="{StaticResource IconButton}" Command="{Binding NavigateCommand}" CommandParameter="Profile" ToolTip="Profile"><Border Width="30" Height="30" CornerRadius="15" Background="{DynamicResource PrimaryContainerBrush}"><TextBlock Text="{Binding ProfileInitials}" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border></Button>
+            </StackPanel>
+            <StackPanel Grid.Column="4" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Style="{StaticResource WindowControlButton}" Content="&#xE921;" Click="MinimizeButton_Click" ToolTip="Minimize" />
+                <Button x:Name="MaximizeButton" Style="{StaticResource WindowControlButton}" Content="&#xE922;" Click="MaximizeButton_Click" ToolTip="Maximize" />
+                <Button Style="{StaticResource WindowControlButton}" Content="&#xE8BB;" Click="CloseButton_Click" ToolTip="Close" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition x:Name="NavigationRailColumn" Width="96" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <Border x:Name="NavigationRail" Grid.Column="0" Background="{DynamicResource SurfaceContainerLowestBrush}">
+                <Grid><Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="4,12,4,8">
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xE80F;" Content="Home" Command="{Binding NavigateCommand}" CommandParameter="Home" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Home, Mode=OneWay}" />
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xE8F1;" Content="Library" Command="{Binding NavigateCommand}" CommandParameter="Library" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Library, Mode=OneWay}" />
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xE719;" Content="Store" Command="{Binding NavigateCommand}" CommandParameter="Store" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Store, Mode=OneWay}" />
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xE896;" Content="Downloads" Command="{Binding NavigateCommand}" CommandParameter="Downloads" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Downloads, Mode=OneWay}" />
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xE716;" Content="Friends" Command="{Binding NavigateCommand}" CommandParameter="Friends" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Friends, Mode=OneWay}" />
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xE81C;" Content="Activity" Command="{Binding NavigateCommand}" CommandParameter="Activity" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Activity, Mode=OneWay}" />
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xEB9F;" Content="Shots" Command="{Binding NavigateCommand}" CommandParameter="Screenshots" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Screenshots, Mode=OneWay}" />
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xEBB5;" Content="Awards" Command="{Binding NavigateCommand}" CommandParameter="Achievements" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Achievements, Mode=OneWay}" />
+                            <RadioButton GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xE77B;" Content="Profile" Command="{Binding NavigateCommand}" CommandParameter="Profile" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Profile, Mode=OneWay}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                    <RadioButton Grid.Row="1" GroupName="RailNavigation" Style="{StaticResource NavRailButton}" Tag="&#xE713;" Content="Settings" Command="{Binding NavigateCommand}" CommandParameter="Settings" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Settings, Mode=OneWay}" Margin="4,0,4,12" />
+                </Grid>
+            </Border>
+            <Grid Grid.Column="1" ClipToBounds="True"><ContentControl x:Name="PageHost" Content="{Binding CurrentPage}" /></Grid>
+        </Grid>
+
+        <Border x:Name="BottomNavigation" Grid.Row="2" Visibility="Collapsed" Background="{DynamicResource SurfaceContainerLowBrush}" BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="0,1,0,0">
+            <UniformGrid Columns="5" HorizontalAlignment="Center">
+                <RadioButton GroupName="BottomNavigation" Style="{StaticResource BottomNavButton}" Tag="&#xE80F;" Content="Home" Command="{Binding NavigateCommand}" CommandParameter="Home" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Home, Mode=OneWay}" />
+                <RadioButton GroupName="BottomNavigation" Style="{StaticResource BottomNavButton}" Tag="&#xE8F1;" Content="Library" Command="{Binding NavigateCommand}" CommandParameter="Library" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Library, Mode=OneWay}" />
+                <RadioButton GroupName="BottomNavigation" Style="{StaticResource BottomNavButton}" Tag="&#xE719;" Content="Store" Command="{Binding NavigateCommand}" CommandParameter="Store" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Store, Mode=OneWay}" />
+                <RadioButton GroupName="BottomNavigation" Style="{StaticResource BottomNavButton}" Tag="&#xE896;" Content="Downloads" Command="{Binding NavigateCommand}" CommandParameter="Downloads" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Downloads, Mode=OneWay}" />
+                <RadioButton GroupName="BottomNavigation" Style="{StaticResource BottomNavButton}" Tag="&#xE713;" Content="Settings" Command="{Binding NavigateCommand}" CommandParameter="Settings" IsChecked="{Binding SelectedNavigationKey, Converter={StaticResource StringEquals}, ConverterParameter=Settings, Mode=OneWay}" />
+            </UniformGrid>
+        </Border>
+
+        <Grid Grid.RowSpan="3" Panel.ZIndex="40" Visibility="{Binding IsCommandPaletteOpen, Converter={StaticResource BoolToVisibility}}">
+            <Button Background="{DynamicResource ScrimBrush}" BorderThickness="0" Command="{Binding CloseCommandPaletteCommand}" FocusVisualStyle="{x:Null}">
+                <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" /></ControlTemplate></Button.Template>
+            </Button>
+            <Border Width="660" MaxHeight="590" VerticalAlignment="Top" Margin="0,84,0,0" CornerRadius="28" Background="{DynamicResource SurfaceContainerHighBrush}" Padding="12" Effect="{StaticResource FloatingShadow}">
+                <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <Grid Margin="4,4,4,10"><TextBox x:Name="CommandPaletteBox" Style="{StaticResource SearchTextBox}" Text="{Binding CommandQuery, UpdateSourceTrigger=PropertyChanged}" Padding="48,13,18,13" FontSize="17" PreviewKeyDown="CommandPaletteBox_PreviewKeyDown" /><TextBlock Text="&#xE721;" FontFamily="Segoe Fluent Icons" FontSize="18" Margin="18,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False" /><TextBlock Text="Type a game or command…" Margin="48,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource OnSurfaceVariantBrush}" IsHitTestVisible="False" Visibility="{Binding CommandQuery, Converter={StaticResource StringEmptyToVisibility}}" /></Grid>
+                    <ListBox x:Name="CommandResultsList" Grid.Row="1" ItemsSource="{Binding CommandResults}" Background="Transparent" BorderThickness="0" MaxHeight="430" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Padding" Value="0" /><Setter Property="Margin" Value="0,2" /><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /></Style></ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate><DataTemplate><Button Command="{Binding Command}" CommandParameter="{Binding Parameter}" Background="Transparent" BorderThickness="0" Padding="14,10" HorizontalContentAlignment="Stretch" Cursor="Hand"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="46" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Text="{Binding Icon}" FontFamily="Segoe Fluent Icons" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border><StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center"><TextBlock Text="{Binding Title}" Style="{StaticResource TitleMediumText}" /><TextBlock Text="{Binding Subtitle}" Style="{StaticResource BodyMediumText}" /></StackPanel><TextBlock Grid.Column="2" Text="↵" VerticalAlignment="Center" Foreground="{DynamicResource OnSurfaceVariantBrush}" FontSize="17" /></Grid></Button></DataTemplate></ListBox.ItemTemplate>
+                    </ListBox>
+                    <Grid Grid.Row="2" Margin="14,9,14,5"><TextBlock Text="↑↓ Navigate   Enter Open   Esc Close" Style="{StaticResource BodyMediumText}" /><TextBlock HorizontalAlignment="Right" Text="Everything stays local" Style="{StaticResource BodyMediumText}" /></Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.RowSpan="3" Panel.ZIndex="60" Background="{DynamicResource SurfaceBrush}" Visibility="{Binding ShowOnboarding, Converter={StaticResource BoolToVisibility}}">
+            <Border Width="760" MaxHeight="650" CornerRadius="36" Background="{DynamicResource SurfaceContainerLowBrush}" Padding="46" Effect="{StaticResource FloatingShadow}" VerticalAlignment="Center">
+                <Grid>
+                    <StackPanel Visibility="{Binding OnboardingStep, Converter={StaticResource IntEqualsToVisibility}, ConverterParameter=0}">
+                        <Image Source="Assets/MaterialSteam.ico" Width="96" Height="96" HorizontalAlignment="Left" /><TextBlock Text="Welcome to&#x0a;Material Steam." Style="{StaticResource DisplayLargeText}" FontSize="48" Margin="0,28,0,12" /><TextBlock Text="Your Steam library, reimagined with expressive Material You color—without replacing Steam's security, downloads, or DRM." Style="{StaticResource BodyLargeText}" Foreground="{DynamicResource OnSurfaceVariantBrush}" MaxWidth="610" HorizontalAlignment="Left" /><Button Style="{StaticResource PrimaryButton}" Content="Get started" Command="{Binding AdvanceOnboardingCommand}" HorizontalAlignment="Left" Margin="0,34,0,0" Padding="28,13" />
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding OnboardingStep, Converter={StaticResource IntEqualsToVisibility}, ConverterParameter=1}">
+                        <Border Width="78" Height="78" CornerRadius="39" Background="{DynamicResource SecondaryContainerBrush}" HorizontalAlignment="Left"><TextBlock Text="&#xE721;" FontFamily="Segoe Fluent Icons" FontSize="28" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border><TextBlock Text="Finding Steam…" Style="{StaticResource HeadlineLargeText}" Margin="0,26,0,8" /><TextBlock Text="Material Steam only reads safe local library metadata. It never asks for your password." Style="{StaticResource BodyLargeText}" Foreground="{DynamicResource OnSurfaceVariantBrush}" />
+                        <Border Style="{StaticResource SurfaceCard}" Margin="0,28,0,0" Padding="24"><StackPanel><Grid Margin="0,0,0,15"><TextBlock Text="Steam installation" Style="{StaticResource TitleMediumText}" /><TextBlock Text="{Binding SteamStatusText}" HorizontalAlignment="Right" Foreground="{DynamicResource SuccessBrush}" FontWeight="SemiBold" /></Grid><Grid Margin="0,0,0,15"><TextBlock Text="Local library" Style="{StaticResource TitleMediumText}" /><TextBlock Text="{Binding LibrarySummaryText}" HorizontalAlignment="Right" Foreground="{DynamicResource OnSurfaceVariantBrush}" /></Grid><Grid><TextBlock Text="Private authentication data" Style="{StaticResource TitleMediumText}" /><TextBlock Text="Never read" HorizontalAlignment="Right" Foreground="{DynamicResource SuccessBrush}" FontWeight="SemiBold" /></Grid></StackPanel></Border>
+                        <StackPanel Orientation="Horizontal" Margin="0,30,0,0"><Button Style="{StaticResource TextButton}" Content="Back" Command="{Binding PreviousOnboardingCommand}" Margin="0,0,8,0" /><Button Style="{StaticResource PrimaryButton}" Content="Choose your style" Command="{Binding AdvanceOnboardingCommand}" /></StackPanel>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding OnboardingStep, Converter={StaticResource IntEqualsToVisibility}, ConverterParameter=2}">
+                        <TextBlock Text="Choose your style." Style="{StaticResource HeadlineLargeText}" /><TextBlock Text="You can change this any time in Settings." Style="{StaticResource BodyLargeText}" Foreground="{DynamicResource OnSurfaceVariantBrush}" Margin="0,6,0,28" />
+                        <UniformGrid Columns="3"><ToggleButton Style="{StaticResource FilterChip}" Margin="0,0,8,0" Padding="18,20" IsChecked="{Binding IsSystemTheme, Mode=OneWay}" Command="{Binding SetThemeModeCommand}" CommandParameter="System"><StackPanel><TextBlock Text="◐" FontSize="28" HorizontalAlignment="Center" /><TextBlock Text="System" Style="{StaticResource TitleMediumText}" HorizontalAlignment="Center" Margin="0,9,0,0" /></StackPanel></ToggleButton><ToggleButton Style="{StaticResource FilterChip}" Margin="4,0" Padding="18,20" IsChecked="{Binding IsDarkTheme, Mode=OneWay}" Command="{Binding SetThemeModeCommand}" CommandParameter="Dark"><StackPanel><TextBlock Text="●" FontSize="28" HorizontalAlignment="Center" /><TextBlock Text="Dark" Style="{StaticResource TitleMediumText}" HorizontalAlignment="Center" Margin="0,9,0,0" /></StackPanel></ToggleButton><ToggleButton Style="{StaticResource FilterChip}" Margin="8,0,0,0" Padding="18,20" IsChecked="{Binding IsLightTheme, Mode=OneWay}" Command="{Binding SetThemeModeCommand}" CommandParameter="Light"><StackPanel><TextBlock Text="○" FontSize="28" HorizontalAlignment="Center" /><TextBlock Text="Light" Style="{StaticResource TitleMediumText}" HorizontalAlignment="Center" Margin="0,9,0,0" /></StackPanel></ToggleButton></UniformGrid>
+                        <TextBlock Text="DYNAMIC COLOR" Style="{StaticResource LabelText}" Foreground="{DynamicResource PrimaryBrush}" Margin="0,30,0,12" /><WrapPanel><ToggleButton Style="{StaticResource FilterChip}" Content="Windows accent" IsChecked="{Binding UsesWindowsAccent, Mode=OneWay}" Command="{Binding SetSeedSourceCommand}" CommandParameter="WindowsAccent" /><ToggleButton Style="{StaticResource FilterChip}" Content="Game artwork" IsChecked="{Binding UsesArtworkAccent, Mode=OneWay}" Command="{Binding SetSeedSourceCommand}" CommandParameter="Artwork" /><ToggleButton Style="{StaticResource FilterChip}" Content="Purple" Command="{Binding SetCustomSeedCommand}" CommandParameter="#6750A4" /></WrapPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,34,0,0"><Button Style="{StaticResource TextButton}" Content="Back" Command="{Binding PreviousOnboardingCommand}" Margin="0,0,8,0" /><Button Style="{StaticResource PrimaryButton}" Content="Open my library" Command="{Binding AdvanceOnboardingCommand}" Padding="26,12" /></StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.RowSpan="3" Panel.ZIndex="80" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,28" CornerRadius="18" Background="{DynamicResource OnSurfaceBrush}" Padding="18,12" Effect="{StaticResource CardShadow}" Visibility="{Binding SnackbarMessage, Converter={StaticResource NullToVisibility}}">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="{Binding SnackbarMessage}" Foreground="{DynamicResource SurfaceBrush}" VerticalAlignment="Center" MaxWidth="620" /><Button Style="{StaticResource TextButton}" Content="Dismiss" Command="{Binding DismissSnackbarCommand}" Margin="10,0,0,0" /></StackPanel>
+        </Border>
+    </Grid>
+</Window>

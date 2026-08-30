@@ -1,0 +1,89 @@
+<UserControl x:Class="MaterialSteam.App.Views.ActivityPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:infra="clr-namespace:MaterialSteam.App.Infrastructure"
+             xmlns:vm="clr-namespace:MaterialSteam.App.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ActivityPageViewModel, IsDesignTimeCreatable=False}"
+             mc:Ignorable="d" Background="Transparent">
+    <UserControl.Resources><infra:ImagePathConverter x:Key="ImagePath" /></UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+        <Grid Margin="40,32,40,56" MaxWidth="1120" HorizontalAlignment="Stretch">
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="24" /><RowDefinition Height="Auto" /><RowDefinition Height="32" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="YOUR LOCAL TIMELINE" Style="{StaticResource LabelText}" Foreground="{DynamicResource PrimaryBrush}" Margin="2,0,0,8" />
+                    <TextBlock Text="Activity" Style="{StaticResource DisplayLargeText}" />
+                    <TextBlock Text="Recent play and update signals from this PC, with community activity available through Steam."
+                               Style="{StaticResource BodyLargeText}" Foreground="{DynamicResource OnSurfaceVariantBrush}" Margin="2,8,0,0" MaxWidth="680" />
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Margin="24,0,0,2"
+                        Command="{Binding Shell.OpenOfficialFeatureCommand}" CommandParameter="Activity">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE7FC;" FontFamily="Segoe Fluent Icons" FontSize="16" Margin="0,0,9,0" />
+                        <TextBlock Text="Steam Community Activity" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <Border Grid.Row="2" Style="{StaticResource SurfaceCard}" Padding="20,17">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource SecondaryContainerBrush}" Margin="0,0,15,0">
+                        <TextBlock Text="&#xE823;" FontFamily="Segoe Fluent Icons" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Local activity is available offline" Style="{StaticResource TitleMediumText}" />
+                        <TextBlock Text="No community posts, likes, or friend actions are simulated in this view."
+                                   Style="{StaticResource BodyMediumText}" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="4">
+                <TextBlock Text="Recently active" Style="{StaticResource HeadlineMediumText}" Margin="2,0,0,16" />
+                <ItemsControl x:Name="ActivityList" ItemsSource="{Binding Shell.RecentGames}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource SurfaceCard}" Padding="16" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="112" /><ColumnDefinition Width="20" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <Border Width="112" Height="68" CornerRadius="16" Background="{DynamicResource SurfaceContainerHighestBrush}" ClipToBounds="True">
+                                        <Grid>
+                                            <TextBlock Text="&#xE7FC;" FontFamily="Segoe Fluent Icons" FontSize="24" Opacity="0.3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Image Source="{Binding HeroPath, Converter={StaticResource ImagePath}, ConverterParameter=280}" Stretch="UniformToFill" />
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource TitleLargeText}" />
+                                        <TextBlock Text="{Binding LastPlayedText}" Style="{StaticResource BodyMediumText}" Margin="0,3,0,0" />
+                                        <TextBlock Text="{Binding LastUpdatedText}" Style="{StaticResource BodyMediumText}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="3" Style="{StaticResource TextButton}" Content="View details"
+                                            Command="{Binding DataContext.Shell.OpenGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}" Margin="18,0,0,0" VerticalAlignment="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Border Padding="32">
+                    <Border.Style>
+                        <Style TargetType="Border" BasedOn="{StaticResource SurfaceCard}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers><DataTrigger Binding="{Binding ElementName=ActivityList, Path=HasItems}" Value="False"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="&#xE823;" FontFamily="Segoe Fluent Icons" FontSize="30" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="No local activity yet" Style="{StaticResource TitleLargeText}" Margin="0,12,0,4" />
+                        <TextBlock Text="Recent games will appear after Steam provides local play or update timestamps." Style="{StaticResource BodyMediumText}" TextAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

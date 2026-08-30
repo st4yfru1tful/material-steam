@@ -1,0 +1,21 @@
+"users"
+{
+    "76561197960265770"
+    {
+        "AccountName" "local_account"
+        "PersonaName" "Local Player"
+        "RememberPassword" "1"
+        "AllowAutoLogin" "1"
+        "AuthenticationToken" "must-not-escape"
+        "MostRecent" "1"
+        "Timestamp" "1700000000"
+    }
+    "76561197960265827"
+    {
+        "AccountName" "second_account"
+        "PersonaName" "Second Player"
+        "RememberPassword" "0"
+        "MostRecent" "0"
+        "Timestamp" "1600000000"
+    }
+}

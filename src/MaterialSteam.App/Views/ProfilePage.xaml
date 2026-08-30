@@ -1,0 +1,132 @@
+<UserControl x:Class="MaterialSteam.App.Views.ProfilePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:infra="clr-namespace:MaterialSteam.App.Infrastructure"
+             xmlns:vm="clr-namespace:MaterialSteam.App.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ProfilePageViewModel, IsDesignTimeCreatable=False}"
+             mc:Ignorable="d" Background="Transparent">
+    <UserControl.Resources><infra:ImagePathConverter x:Key="ImagePath" /></UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+        <Grid Margin="40,32,40,56" MaxWidth="1200" HorizontalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" /><RowDefinition Height="24" /><RowDefinition Height="Auto" />
+                <RowDefinition Height="18" /><RowDefinition Height="Auto" /><RowDefinition Height="34" /><RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="LOCAL ACCOUNT VIEW" Style="{StaticResource LabelText}" Foreground="{DynamicResource PrimaryBrush}" Margin="2,0,0,8" />
+                <TextBlock Text="Profile" Style="{StaticResource DisplayLargeText}" />
+                <TextBlock Text="A privacy-conscious summary from local Steam files. Verified badges, levels, and social data remain in Steam."
+                           Style="{StaticResource BodyLargeText}" Foreground="{DynamicResource OnSurfaceVariantBrush}" Margin="2,8,0,0" MaxWidth="760" />
+            </StackPanel>
+
+            <Border Grid.Row="2" CornerRadius="32" Padding="32" Background="{DynamicResource PrimaryContainerBrush}">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    <Border Width="106" Height="106" CornerRadius="53" Background="{DynamicResource PrimaryBrush}" Margin="0,0,26,0">
+                        <TextBlock Text="{Binding Shell.ProfileInitials}" Style="{StaticResource HeadlineLargeText}"
+                                   Foreground="{DynamicResource OnPrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Shell.ProfileName}" Style="{StaticResource HeadlineLargeText}"
+                                   Foreground="{DynamicResource OnPrimaryContainerBrush}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,7,0,0">
+                            <Ellipse Width="8" Height="8" Fill="{DynamicResource PrimaryBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Shell.SteamStatusText}" Style="{StaticResource BodyLargeText}"
+                                       Foreground="{DynamicResource OnPrimaryContainerBrush}" Opacity="0.82" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Margin="24,0,0,0"
+                            Command="{Binding Shell.OpenOfficialFeatureCommand}" CommandParameter="Profile">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE77B;" FontFamily="Segoe Fluent Icons" FontSize="16" Margin="0,0,9,0" />
+                            <TextBlock Text="Open official profile" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <UniformGrid Grid.Row="4" Columns="4">
+                <Border Style="{StaticResource SurfaceCard}" Margin="0,0,7,0">
+                    <StackPanel><TextBlock Text="LIBRARY" Style="{StaticResource LabelText}" Foreground="{DynamicResource PrimaryBrush}" />
+                        <TextBlock Text="{Binding Shell.Games.Count}" Style="{StaticResource HeadlineMediumText}" Margin="0,8,0,1" />
+                        <TextBlock Text="local Steam apps" Style="{StaticResource BodyMediumText}" /></StackPanel>
+                </Border>
+                <Border Style="{StaticResource SurfaceCard}" Margin="7,0">
+                    <StackPanel><TextBlock Text="FAVORITES" Style="{StaticResource LabelText}" Foreground="{DynamicResource TertiaryBrush}" />
+                        <TextBlock Text="{Binding Shell.FavoriteCount}" Style="{StaticResource HeadlineMediumText}" Margin="0,8,0,1" />
+                        <TextBlock Text="saved locally" Style="{StaticResource BodyMediumText}" /></StackPanel>
+                </Border>
+                <Border Style="{StaticResource SurfaceCard}" Margin="7,0">
+                    <StackPanel><TextBlock Text="CAPTURES" Style="{StaticResource LabelText}" Foreground="{DynamicResource SecondaryBrush}" />
+                        <TextBlock Text="{Binding Shell.TotalScreenshotCount}" Style="{StaticResource HeadlineMediumText}" Margin="0,8,0,1" />
+                        <TextBlock Text="local screenshots" Style="{StaticResource BodyMediumText}" /></StackPanel>
+                </Border>
+                <Border Style="{StaticResource SurfaceCard}" Margin="7,0,0,0">
+                    <StackPanel><TextBlock Text="STORAGE" Style="{StaticResource LabelText}" Foreground="{DynamicResource PrimaryBrush}" />
+                        <TextBlock Text="{Binding Shell.TotalLibrarySizeText}" Style="{StaticResource HeadlineMediumText}" Margin="0,8,0,1" />
+                        <TextBlock Text="across libraries" Style="{StaticResource BodyMediumText}" /></StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Grid Grid.Row="6">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="22" /><ColumnDefinition Width="1.15*" /></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Local identities" Style="{StaticResource HeadlineMediumText}" Margin="2,0,0,14" />
+                    <ItemsControl ItemsSource="{Binding Shell.Accounts}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource SurfaceCard}" Padding="18" Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="44" /><ColumnDefinition Width="15" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                        <Border Width="44" Height="44" CornerRadius="22" Background="{DynamicResource SecondaryContainerBrush}">
+                                            <TextBlock Text="&#xE77B;" FontFamily="Segoe Fluent Icons" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding PersonaName, TargetNullValue=Steam account}" Style="{StaticResource TitleMediumText}" />
+                                            <TextBlock Text="{Binding AccountName, TargetNullValue=Account name unavailable}" Style="{StaticResource BodyMediumText}" />
+                                            <TextBlock Text="{Binding LastLoginAt, StringFormat={}Last used {0:g}, TargetNullValue=Last-used time unavailable}"
+                                                       Style="{StaticResource BodyMediumText}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Recently played or updated" Style="{StaticResource HeadlineMediumText}" Margin="2,0,0,14" />
+                    <ItemsControl ItemsSource="{Binding Shell.RecentGames}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource MaterialButton}" Background="{DynamicResource SurfaceContainerLowBrush}"
+                                        Padding="12" Margin="0,0,0,10" HorizontalContentAlignment="Stretch"
+                                        Command="{Binding DataContext.Shell.OpenGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="76" /><ColumnDefinition Width="15" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                        <Border Width="76" Height="48" CornerRadius="12" ClipToBounds="True" Background="{DynamicResource SurfaceContainerHighestBrush}">
+                                            <Grid>
+                                                <TextBlock Text="&#xE7FC;" FontFamily="Segoe Fluent Icons" Opacity="0.3" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                <Image Source="{Binding HeroPath, Converter={StaticResource ImagePath}, ConverterParameter=180}" Stretch="UniformToFill" />
+                                            </Grid>
+                                        </Border>
+                                        <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource TitleMediumText}" />
+                                            <TextBlock Text="{Binding LastPlayedText}" Style="{StaticResource BodyMediumText}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="3" Text="&#xE76C;" FontFamily="Segoe Fluent Icons" FontSize="14" VerticalAlignment="Center" Margin="12,0,4,0" />
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
